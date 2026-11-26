@@ -1,10 +1,13 @@
 package business;
 
-import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+
+import fileCreatorsAli.ConcreteCsvReaderCreator;
+import fileCreatorsAli.ConcreteTxtReaderCreator;
+import fileCreatorsAli.ReaderCreatorAli;
+import fileCreatorsAli.ReaderProductAli;
 
 public class VolkshochschulkursModel {
 	Volkshochschulkurs volkshochschulkurs;
@@ -18,21 +21,29 @@ public class VolkshochschulkursModel {
 		this.volkshochschulkurs = volkshochschulkurs;
 	}
 
-	public void leseAusDatei(String typ) throws IOException{
-			if("csv".equals(typ)){
-				BufferedReader ein = new BufferedReader(new FileReader("Volkshochschulkurs.csv"));
-				String[] zeile = ein.readLine().split(";");
-				this.volkshochschulkurs = new Volkshochschulkurs(zeile[0],
-					Integer.parseInt(zeile[1]),
-					zeile[2],
-					Float.parseFloat(zeile[3]),
-					zeile[4].split("_"));
-					ein.close();
-
-			}
-
+	public void leseVolkshochschulkursAusCsvDatei() throws IOException{
+		ReaderCreatorAli readerCreator = new ConcreteCsvReaderCreator();
+		ReaderProductAli reader = readerCreator.factoryMethod();
+		String[] zeile = reader.leseAusDatei();
+		this.volkshochschulkurs = new Volkshochschulkurs(zeile[0],
+			Integer.parseInt(zeile[1]),
+			zeile[2],
+			Float.parseFloat(zeile[3]),
+			zeile[4].split("_"));
+		reader.schliesseDatei();
 	}
 
+	public void leseVolkshochschulkursAusTxtDatei() throws IOException{
+		ReaderCreatorAli readerCreator = new ConcreteTxtReaderCreator();
+		ReaderProductAli reader = readerCreator.factoryMethod();
+		String[] zeile = reader.leseAusDatei();
+		this.volkshochschulkurs = new Volkshochschulkurs(zeile[0],
+			Integer.parseInt(zeile[1]),
+			zeile[2],
+			Float.parseFloat(zeile[3]),
+			zeile[4].split("_"));
+		reader.schliesseDatei();
+	}
 
 	public void schreibeVolkshochschulkursnInCsvDatei() throws IOException{
 		BufferedWriter aus

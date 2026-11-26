@@ -35,9 +35,14 @@ public class VolkshochschulkursControl {
 	public void leseAusDatei(String typ){
 		try {
 			if("csv".equals(typ)){
-				this.model.leseAusDatei(typ);
+				this.model.leseVolkshochschulkursAusCsvDatei();
 				this.view.zeigeInformationsfensterAn(
 					"Der Volkshochschulkurs wurde gelesen!");
+			}
+			else if("txt".equals(typ)){
+				this.model.leseVolkshochschulkursAusTxtDatei();
+				this.view.zeigeInformationsfensterAn(
+					"Der Volkshochschulkurs wurde aus der txt-Datei gelesen!");
 			}
 			else{
 				this.view.zeigeInformationsfensterAn(
